@@ -53,9 +53,11 @@ interface MovieIndexPostersProps {
 
 const movieIndexSelector = createSelector(
   (state: AppState) => state.movieIndex.posterOptions,
-  (posterOptions) => {
+  (state: AppState) => state.settings.ui.item.showRatings,
+  (posterOptions, showRatings) => {
     return {
       posterOptions,
+      showRatings,
     };
   }
 );
@@ -110,7 +112,7 @@ export default function MovieIndexPosters(props: MovieIndexPostersProps) {
     isSmallScreen,
   } = props;
 
-  const { posterOptions } = useSelector(movieIndexSelector);
+  const { posterOptions, showRatings } = useSelector(movieIndexSelector);
   const ref = useRef<Grid>(null);
   const [measureRef, bounds] = useMeasure();
   const [size, setSize] = useState({ width: 0, height: 0 });
@@ -188,20 +190,22 @@ export default function MovieIndexPosters(props: MovieIndexPostersProps) {
       heights.push(19);
     }
 
-    if (showTmdbRating) {
-      heights.push(19);
-    }
+    if (showRatings) {
+      if (showTmdbRating) {
+        heights.push(19);
+      }
 
-    if (showImdbRating) {
-      heights.push(19);
-    }
+      if (showImdbRating) {
+        heights.push(19);
+      }
 
-    if (showRottenTomatoesRating) {
-      heights.push(19);
-    }
+      if (showRottenTomatoesRating) {
+        heights.push(19);
+      }
 
-    if (showTraktRating) {
-      heights.push(19);
+      if (showTraktRating) {
+        heights.push(19);
+      }
     }
 
     if (showTags) {
@@ -245,22 +249,22 @@ export default function MovieIndexPosters(props: MovieIndexPostersProps) {
         }
         break;
       case 'tmdbRating':
-        if (!showTmdbRating) {
+        if (showRatings && !showTmdbRating) {
           heights.push(19);
         }
         break;
       case 'imdbRating':
-        if (!showImdbRating) {
+        if (showRatings && !showImdbRating) {
           heights.push(19);
         }
         break;
       case 'rottenTomatoesRating':
-        if (!showRottenTomatoesRating) {
+        if (showRatings && !showRottenTomatoesRating) {
           heights.push(19);
         }
         break;
       case 'traktRating':
-        if (!showTraktRating) {
+        if (showRatings && !showTraktRating) {
           heights.push(19);
         }
         break;
@@ -274,7 +278,7 @@ export default function MovieIndexPosters(props: MovieIndexPostersProps) {
     }
 
     return heights.reduce((acc, height) => acc + height, 0);
-  }, [isSmallScreen, posterOptions, sortKey, posterHeight]);
+  }, [isSmallScreen, posterOptions, showRatings, sortKey, posterHeight]);
 
   useEffect(() => {
     const current = scrollerRef.current;

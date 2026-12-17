@@ -137,6 +137,7 @@ class DiscoverMovieOverviews extends Component {
       shortDateFormat,
       longDateFormat,
       timeFormat,
+      showRatings,
       isSmallScreen,
       selectedState,
       onSelectedChange
@@ -172,6 +173,7 @@ class DiscoverMovieOverviews extends Component {
           shortDateFormat={shortDateFormat}
           longDateFormat={longDateFormat}
           timeFormat={timeFormat}
+          showRatings={showRatings}
           isSmallScreen={isSmallScreen}
           movieId={movie.tmdbId}
           isSelected={selectedState[movie.tmdbId]}
@@ -267,6 +269,7 @@ DiscoverMovieOverviews.propTypes = {
   jumpToCharacter: PropTypes.string,
   scroller: PropTypes.instanceOf(Element).isRequired,
   showRelativeDates: PropTypes.bool.isRequired,
+  showRatings: PropTypes.bool.isRequired,
   shortDateFormat: PropTypes.string.isRequired,
   longDateFormat: PropTypes.string.isRequired,
   isSmallScreen: PropTypes.bool.isRequired,

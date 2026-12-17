@@ -94,6 +94,7 @@ class DiscoverMoviePoster extends Component {
       showImdbRating,
       showRottenTomatoesRating,
       showTraktRating,
+      showRatings,
       ratings,
       popularity,
       isExisting,
@@ -208,28 +209,32 @@ class DiscoverMoviePoster extends Component {
           </div> :
           null}
 
-        {showTmdbRating && !!ratings.tmdb ? (
-          <div className={styles.title}>
-            <TmdbRating ratings={ratings} iconSize={12} />
-          </div>
-        ) : null}
+        {showRatings ? (
+          <>
+            {showTmdbRating && !!ratings.tmdb ? (
+              <div className={styles.title}>
+                <TmdbRating ratings={ratings} iconSize={12} />
+              </div>
+            ) : null}
 
-        {showImdbRating && !!ratings.imdb ? (
-          <div className={styles.title}>
-            <ImdbRating ratings={ratings} iconSize={12} />
-          </div>
-        ) : null}
+            {showImdbRating && !!ratings.imdb ? (
+              <div className={styles.title}>
+                <ImdbRating ratings={ratings} iconSize={12} />
+              </div>
+            ) : null}
 
-        {showRottenTomatoesRating && !!ratings.rottenTomatoes ? (
-          <div className={styles.title}>
-            <RottenTomatoRating ratings={ratings} iconSize={12} />
-          </div>
-        ) : null}
+            {showRottenTomatoesRating && !!ratings.rottenTomatoes ? (
+              <div className={styles.title}>
+                <RottenTomatoRating ratings={ratings} iconSize={12} />
+              </div>
+            ) : null}
 
-        {showTraktRating && !!ratings.trakt ? (
-          <div className={styles.title}>
-            <TraktRating ratings={ratings} iconSize={12} />
-          </div>
+            {showTraktRating && !!ratings.trakt ? (
+              <div className={styles.title}>
+                <TraktRating ratings={ratings} iconSize={12} />
+              </div>
+            ) : null}
+          </>
         ) : null}
 
         <DiscoverMoviePosterInfo
@@ -243,6 +248,7 @@ class DiscoverMoviePoster extends Component {
           showImdbRating={showImdbRating}
           showRottenTomatoesRating={showRottenTomatoesRating}
           showTraktRating={showTraktRating}
+          showRatings={showRatings}
           {...otherProps}
         />
 
@@ -286,6 +292,7 @@ DiscoverMoviePoster.propTypes = {
   showImdbRating: PropTypes.bool.isRequired,
   showRottenTomatoesRating: PropTypes.bool.isRequired,
   showTraktRating: PropTypes.bool.isRequired,
+  showRatings: PropTypes.bool.isRequired,
   ratings: PropTypes.object.isRequired,
   popularity: PropTypes.number.isRequired,
   showRelativeDates: PropTypes.bool.isRequired,

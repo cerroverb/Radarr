@@ -1,6 +1,18 @@
 import { connect } from 'react-redux';
+import { createSelector } from 'reselect';
 import { setListMovieTableOption } from 'Store/Actions/discoverMovieActions';
 import DiscoverMovieHeader from './DiscoverMovieHeader';
+
+function createMapStateToProps() {
+  return createSelector(
+    (state) => state.settings.ui.item.showRatings,
+    (showRatings) => {
+      return {
+        showRatings
+      };
+    }
+  );
+}
 
 function createMapDispatchToProps(dispatch, props) {
   return {
@@ -10,4 +22,4 @@ function createMapDispatchToProps(dispatch, props) {
   };
 }
 
-export default connect(undefined, createMapDispatchToProps)(DiscoverMovieHeader);
+export default connect(createMapStateToProps, createMapDispatchToProps)(DiscoverMovieHeader);

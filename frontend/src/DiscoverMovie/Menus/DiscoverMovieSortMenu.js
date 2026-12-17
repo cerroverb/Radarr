@@ -1,9 +1,11 @@
 import PropTypes from 'prop-types';
 import React from 'react';
+import { useSelector } from 'react-redux';
 import MenuContent from 'Components/Menu/MenuContent';
 import SortMenu from 'Components/Menu/SortMenu';
 import SortMenuItem from 'Components/Menu/SortMenuItem';
 import { align, sortDirections } from 'Helpers/Props';
+import createUISettingsSelector from 'Store/Selectors/createUISettingsSelector';
 import translate from 'Utilities/String/translate';
 
 function DiscoverMovieSortMenu(props) {
@@ -13,6 +15,8 @@ function DiscoverMovieSortMenu(props) {
     isDisabled,
     onSortSelect
   } = props;
+
+  const { showRatings } = useSelector(createUISettingsSelector());
 
   return (
     <SortMenu
@@ -92,41 +96,45 @@ function DiscoverMovieSortMenu(props) {
           {translate('Runtime')}
         </SortMenuItem>
 
-        <SortMenuItem
-          name="tmdbRating"
-          sortKey={sortKey}
-          sortDirection={sortDirection}
-          onPress={onSortSelect}
-        >
-          {translate('TmdbRating')}
-        </SortMenuItem>
+        {showRatings ? (
+          <>
+            <SortMenuItem
+              name="tmdbRating"
+              sortKey={sortKey}
+              sortDirection={sortDirection}
+              onPress={onSortSelect}
+            >
+              {translate('TmdbRating')}
+            </SortMenuItem>
 
-        <SortMenuItem
-          name="imdbRating"
-          sortKey={sortKey}
-          sortDirection={sortDirection}
-          onPress={onSortSelect}
-        >
-          {translate('ImdbRating')}
-        </SortMenuItem>
+            <SortMenuItem
+              name="imdbRating"
+              sortKey={sortKey}
+              sortDirection={sortDirection}
+              onPress={onSortSelect}
+            >
+              {translate('ImdbRating')}
+            </SortMenuItem>
 
-        <SortMenuItem
-          name="rottenTomatoesRating"
-          sortKey={sortKey}
-          sortDirection={sortDirection}
-          onPress={onSortSelect}
-        >
-          {translate('RottenTomatoesRating')}
-        </SortMenuItem>
+            <SortMenuItem
+              name="rottenTomatoesRating"
+              sortKey={sortKey}
+              sortDirection={sortDirection}
+              onPress={onSortSelect}
+            >
+              {translate('RottenTomatoesRating')}
+            </SortMenuItem>
 
-        <SortMenuItem
-          name="traktRating"
-          sortKey={sortKey}
-          sortDirection={sortDirection}
-          onPress={onSortSelect}
-        >
-          {translate('TraktRating')}
-        </SortMenuItem>
+            <SortMenuItem
+              name="traktRating"
+              sortKey={sortKey}
+              sortDirection={sortDirection}
+              onPress={onSortSelect}
+            >
+              {translate('TraktRating')}
+            </SortMenuItem>
+          </>
+        ) : null}
 
         <SortMenuItem
           name="popularity"

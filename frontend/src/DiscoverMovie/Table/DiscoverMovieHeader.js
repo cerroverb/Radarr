@@ -7,6 +7,7 @@ import VirtualTableHeader from 'Components/Table/VirtualTableHeader';
 import VirtualTableHeaderCell from 'Components/Table/VirtualTableHeaderCell';
 import VirtualTableSelectAllHeaderCell from 'Components/Table/VirtualTableSelectAllHeaderCell';
 import { icons } from 'Helpers/Props';
+import isRatingKey from 'Utilities/Movie/isRatingKey';
 import translate from 'Utilities/String/translate';
 import DiscoverMovieTableOptionsConnector from './DiscoverMovieTableOptionsConnector';
 import styles from './DiscoverMovieHeader.css';
@@ -41,6 +42,7 @@ class DiscoverMovieHeader extends Component {
   render() {
     const {
       columns,
+      showRatings,
       onTableOptionChange,
       allSelected,
       allUnselected,
@@ -66,7 +68,7 @@ class DiscoverMovieHeader extends Component {
               isVisible
             } = column;
 
-            if (!isVisible) {
+            if (!isVisible || (!showRatings && isRatingKey(name))) {
               return null;
             }
 
@@ -169,6 +171,7 @@ class DiscoverMovieHeader extends Component {
 
 DiscoverMovieHeader.propTypes = {
   columns: PropTypes.arrayOf(PropTypes.object).isRequired,
+  showRatings: PropTypes.bool.isRequired,
   onTableOptionChange: PropTypes.func.isRequired,
   allSelected: PropTypes.bool.isRequired,
   allUnselected: PropTypes.bool.isRequired,

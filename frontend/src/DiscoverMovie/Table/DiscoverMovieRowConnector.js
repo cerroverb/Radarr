@@ -6,10 +6,12 @@ import DiscoverMovieRow from './DiscoverMovieRow';
 function createMapStateToProps() {
   return createSelector(
     (state) => state.settings.ui.item.movieRuntimeFormat,
+    (state) => state.settings.ui.item.showRatings,
     createDimensionsSelector(),
-    (movieRuntimeFormat, dimensions) => {
+    (movieRuntimeFormat, showRatings, dimensions) => {
       return {
         movieRuntimeFormat,
+        showRatings,
         isSmallScreen: dimensions.isSmallScreen
       };
     }

@@ -11,6 +11,7 @@ import ModalFooter from 'Components/Modal/ModalFooter';
 import ModalHeader from 'Components/Modal/ModalHeader';
 import { inputTypes, sizes } from 'Helpers/Props';
 import { setMoviePosterOption } from 'Store/Actions/movieIndexActions';
+import createUISettingsSelector from 'Store/Selectors/createUISettingsSelector';
 import translate from 'Utilities/String/translate';
 import selectPosterOptions from '../selectPosterOptions';
 
@@ -45,6 +46,7 @@ function MovieIndexPosterOptionsModalContent(
   const { onModalClose } = props;
 
   const posterOptions = useSelector(selectPosterOptions);
+  const { showRatings } = useSelector(createUISettingsSelector());
 
   const {
     detailedProgressBar,
@@ -187,53 +189,57 @@ function MovieIndexPosterOptionsModalContent(
             />
           </FormGroup>
 
-          <FormGroup size={sizes.MEDIUM}>
-            <FormLabel>{translate('ShowTmdbRating')}</FormLabel>
+          {showRatings ? (
+            <>
+              <FormGroup size={sizes.MEDIUM}>
+                <FormLabel>{translate('ShowTmdbRating')}</FormLabel>
 
-            <FormInputGroup
-              type={inputTypes.CHECK}
-              name="showTmdbRating"
-              value={showTmdbRating}
-              helpText={translate('ShowTmdbRatingHelpText')}
-              onChange={onPosterOptionChange}
-            />
-          </FormGroup>
+                <FormInputGroup
+                  type={inputTypes.CHECK}
+                  name="showTmdbRating"
+                  value={showTmdbRating}
+                  helpText={translate('ShowTmdbRatingHelpText')}
+                  onChange={onPosterOptionChange}
+                />
+              </FormGroup>
 
-          <FormGroup size={sizes.MEDIUM}>
-            <FormLabel>{translate('ShowImdbRating')}</FormLabel>
+              <FormGroup size={sizes.MEDIUM}>
+                <FormLabel>{translate('ShowImdbRating')}</FormLabel>
 
-            <FormInputGroup
-              type={inputTypes.CHECK}
-              name="showImdbRating"
-              value={showImdbRating}
-              helpText={translate('ShowImdbRatingHelpText')}
-              onChange={onPosterOptionChange}
-            />
-          </FormGroup>
+                <FormInputGroup
+                  type={inputTypes.CHECK}
+                  name="showImdbRating"
+                  value={showImdbRating}
+                  helpText={translate('ShowImdbRatingHelpText')}
+                  onChange={onPosterOptionChange}
+                />
+              </FormGroup>
 
-          <FormGroup size={sizes.MEDIUM}>
-            <FormLabel>{translate('ShowRottenTomatoesRating')}</FormLabel>
+              <FormGroup size={sizes.MEDIUM}>
+                <FormLabel>{translate('ShowRottenTomatoesRating')}</FormLabel>
 
-            <FormInputGroup
-              type={inputTypes.CHECK}
-              name="showRottenTomatoesRating"
-              value={showRottenTomatoesRating}
-              helpText={translate('ShowRottenTomatoesRatingHelpText')}
-              onChange={onPosterOptionChange}
-            />
-          </FormGroup>
+                <FormInputGroup
+                  type={inputTypes.CHECK}
+                  name="showRottenTomatoesRating"
+                  value={showRottenTomatoesRating}
+                  helpText={translate('ShowRottenTomatoesRatingHelpText')}
+                  onChange={onPosterOptionChange}
+                />
+              </FormGroup>
 
-          <FormGroup size={sizes.MEDIUM}>
-            <FormLabel>{translate('ShowTraktRating')}</FormLabel>
+              <FormGroup size={sizes.MEDIUM}>
+                <FormLabel>{translate('ShowTraktRating')}</FormLabel>
 
-            <FormInputGroup
-              type={inputTypes.CHECK}
-              name="showTraktRating"
-              value={showTraktRating}
-              helpText={translate('ShowTraktRatingPosterHelpText')}
-              onChange={onPosterOptionChange}
-            />
-          </FormGroup>
+                <FormInputGroup
+                  type={inputTypes.CHECK}
+                  name="showTraktRating"
+                  value={showTraktRating}
+                  helpText={translate('ShowTraktRatingPosterHelpText')}
+                  onChange={onPosterOptionChange}
+                />
+              </FormGroup>
+            </>
+          ) : null}
 
           <FormGroup size={sizes.MEDIUM}>
             <FormLabel>{translate('ShowTags')}</FormLabel>

@@ -11,7 +11,8 @@ function createMapStateToProps() {
     (state) => state.movieFiles.items,
     (state, { internalId }) => internalId,
     (state) => state.settings.ui.item.movieRuntimeFormat,
-    (isExistingMovie, dimensions, movieFiles, internalId, movieRuntimeFormat) => {
+    (state) => state.settings.ui.item.showRatings,
+    (isExistingMovie, dimensions, movieFiles, internalId, movieRuntimeFormat, showRatings) => {
       const movieFile = movieFiles.find((item) => internalId > 0 && item.movieId === internalId);
 
       return {
@@ -19,7 +20,8 @@ function createMapStateToProps() {
         isExistingMovie,
         isSmallScreen: dimensions.isSmallScreen,
         movieFile,
-        movieRuntimeFormat
+        movieRuntimeFormat,
+        showRatings
       };
     }
   );

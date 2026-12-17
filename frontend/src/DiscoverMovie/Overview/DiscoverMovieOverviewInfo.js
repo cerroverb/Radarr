@@ -28,16 +28,19 @@ const rows = [
   },
   {
     name: 'tmdbRating',
+    isRating: true,
     showProp: 'showTmdbRating',
     valueProp: 'ratings.tmdb.value'
   },
   {
     name: 'imdbRating',
+    isRating: true,
     showProp: 'showImdbRating',
     valueProp: 'ratings.imdb.value'
   },
   {
     name: 'rottenTomatoesRating',
+    isRating: true,
     showProp: 'showRottenTomatoesRating',
     valueProp: 'ratings.rottenTomatoes.value'
   },
@@ -52,8 +55,13 @@ function isVisible(row, props) {
   const {
     name,
     showProp,
-    valueProp
+    valueProp,
+    isRating
   } = row;
+
+  if (isRating && !props.showRatings) {
+    return false;
+  }
 
   return _.has(props, valueProp) && _.get(props, valueProp) !== null && (props[showProp] || props.sortKey === name);
 }
@@ -169,6 +177,7 @@ DiscoverMovieOverviewInfo.propTypes = {
   showImdbRating: PropTypes.bool.isRequired,
   showRottenTomatoesRating: PropTypes.bool.isRequired,
   showCertification: PropTypes.bool.isRequired,
+  showRatings: PropTypes.bool.isRequired,
   studio: PropTypes.string,
   year: PropTypes.number,
   certification: PropTypes.string,

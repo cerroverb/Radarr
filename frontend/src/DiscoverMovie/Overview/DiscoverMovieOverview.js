@@ -305,6 +305,7 @@ DiscoverMovieOverview.propTypes = {
   rowHeight: PropTypes.number.isRequired,
   overviewOptions: PropTypes.object.isRequired,
   showRelativeDates: PropTypes.bool.isRequired,
+  showRatings: PropTypes.bool.isRequired,
   shortDateFormat: PropTypes.string.isRequired,
   longDateFormat: PropTypes.string.isRequired,
   timeFormat: PropTypes.string.isRequired,

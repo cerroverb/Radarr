@@ -33,7 +33,7 @@ function calculateColumnWidth(width, posterSize, isSmallScreen) {
   return Math.floor(width / (columns + additionalColumnCount[posterSize]));
 }
 
-function calculateRowHeight(posterHeight, sortKey, isSmallScreen, posterOptions) {
+function calculateRowHeight(posterHeight, sortKey, isSmallScreen, posterOptions, showRatings) {
   const {
     detailedProgressBar,
     showTitle,
@@ -53,20 +53,22 @@ function calculateRowHeight(posterHeight, sortKey, isSmallScreen, posterOptions)
     heights.push(19);
   }
 
-  if (showTmdbRating) {
-    heights.push(19);
-  }
+  if (showRatings) {
+    if (showTmdbRating) {
+      heights.push(19);
+    }
 
-  if (showImdbRating) {
-    heights.push(19);
-  }
+    if (showImdbRating) {
+      heights.push(19);
+    }
 
-  if (showRottenTomatoesRating) {
-    heights.push(19);
-  }
+    if (showRottenTomatoesRating) {
+      heights.push(19);
+    }
 
-  if (showTraktRating) {
-    heights.push(19);
+    if (showTraktRating) {
+      heights.push(19);
+    }
   }
 
   switch (sortKey) {
@@ -80,22 +82,22 @@ function calculateRowHeight(posterHeight, sortKey, isSmallScreen, posterOptions)
       heights.push(19);
       break;
     case 'tmdbRating':
-      if (!showTmdbRating) {
+      if (showRatings && !showTmdbRating) {
         heights.push(19);
       }
       break;
     case 'imdbRating':
-      if (!showImdbRating) {
+      if (showRatings && !showImdbRating) {
         heights.push(19);
       }
       break;
     case 'rottenTomatoesRating':
-      if (!showRottenTomatoesRating) {
+      if (showRatings && !showRottenTomatoesRating) {
         heights.push(19);
       }
       break;
     case 'traktRating':
-      if (!showTraktRating) {
+      if (showRatings && !showTraktRating) {
         heights.push(19);
       }
       break;
@@ -137,6 +139,7 @@ class DiscoverMoviePosters extends Component {
       items,
       sortKey,
       posterOptions,
+      showRatings,
       jumpToCharacter,
       isSmallScreen,
       selectedState
@@ -150,7 +153,8 @@ class DiscoverMoviePosters extends Component {
     } = this.state;
 
     if (prevProps.sortKey !== sortKey ||
-        prevProps.posterOptions !== posterOptions) {
+        prevProps.posterOptions !== posterOptions ||
+        prevProps.showRatings !== showRatings) {
       this.calculateGrid(width, isSmallScreen);
     }
 
@@ -189,14 +193,15 @@ class DiscoverMoviePosters extends Component {
   calculateGrid = (width = this.state.width, isSmallScreen) => {
     const {
       sortKey,
-      posterOptions
+      posterOptions,
+      showRatings
     } = this.props;
 
     const columnWidth = calculateColumnWidth(width, posterOptions.size, isSmallScreen);
     const columnCount = Math.max(Math.floor(width / columnWidth), 1);
     const posterWidth = columnWidth - this._padding * 2;
     const posterHeight = calculatePosterHeight(posterWidth);
-    const rowHeight = calculateRowHeight(posterHeight, sortKey, isSmallScreen, posterOptions);
+    const rowHeight = calculateRowHeight(posterHeight, sortKey, isSmallScreen, posterOptions, showRatings);
 
     this.setState({
       width,
@@ -216,6 +221,7 @@ class DiscoverMoviePosters extends Component {
       showRelativeDates,
       shortDateFormat,
       timeFormat,
+      showRatings,
       selectedState,
       onSelectedChange
     } = this.props;
@@ -261,6 +267,7 @@ class DiscoverMoviePosters extends Component {
           showImdbRating={showImdbRating}
           showRottenTomatoesRating={showRottenTomatoesRating}
           showTraktRating={showTraktRating}
+          showRatings={showRatings}
           showRelativeDates={showRelativeDates}
           shortDateFormat={shortDateFormat}
           timeFormat={timeFormat}
@@ -365,6 +372,7 @@ DiscoverMoviePosters.propTypes = {
   shortDateFormat: PropTypes.string.isRequired,
   isSmallScreen: PropTypes.bool.isRequired,
   timeFormat: PropTypes.string.isRequired,
+  showRatings: PropTypes.bool.isRequired,
   selectedState: PropTypes.object.isRequired,
   onSelectedChange: PropTypes.func.isRequired
 };

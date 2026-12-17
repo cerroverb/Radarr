@@ -6,8 +6,10 @@ import DiscoverMoviePosterOptionsModalContent from './DiscoverMoviePosterOptions
 function createMapStateToProps() {
   return createSelector(
     (state) => state.discoverMovie,
-    (discoverMovie) => {
+    (state) => state.settings.ui.item.showRatings,
+    (discoverMovie, showRatings) => {
       return {
+        showRatings,
         ...discoverMovie.options,
         ...discoverMovie.posterOptions
       };

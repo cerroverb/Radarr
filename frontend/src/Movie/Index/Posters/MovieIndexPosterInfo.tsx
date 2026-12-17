@@ -48,6 +48,7 @@ interface MovieIndexPosterInfoProps {
   showImdbRating: boolean;
   showRottenTomatoesRating: boolean;
   showTraktRating: boolean;
+  showRatings: boolean;
   showTags: boolean;
 }
 
@@ -83,6 +84,7 @@ function MovieIndexPosterInfo(props: MovieIndexPosterInfoProps) {
     showImdbRating,
     showRottenTomatoesRating,
     showTraktRating,
+    showRatings,
     showTags,
   } = props;
 
@@ -224,7 +226,12 @@ function MovieIndexPosterInfo(props: MovieIndexPosterInfoProps) {
     );
   }
 
-  if (!showTmdbRating && sortKey === 'tmdbRating' && !!ratings.tmdb) {
+  if (
+    showRatings &&
+    !showTmdbRating &&
+    sortKey === 'tmdbRating' &&
+    !!ratings.tmdb
+  ) {
     return (
       <div className={styles.info}>
         <TmdbRating ratings={ratings} iconSize={12} />
@@ -232,7 +239,12 @@ function MovieIndexPosterInfo(props: MovieIndexPosterInfoProps) {
     );
   }
 
-  if (!showImdbRating && sortKey === 'imdbRating' && !!ratings.imdb) {
+  if (
+    showRatings &&
+    !showImdbRating &&
+    sortKey === 'imdbRating' &&
+    !!ratings.imdb
+  ) {
     return (
       <div className={styles.info}>
         <ImdbRating ratings={ratings} iconSize={12} />
@@ -241,6 +253,7 @@ function MovieIndexPosterInfo(props: MovieIndexPosterInfoProps) {
   }
 
   if (
+    showRatings &&
     !showRottenTomatoesRating &&
     sortKey === 'rottenTomatoesRating' &&
     !!ratings.rottenTomatoes
@@ -252,7 +265,12 @@ function MovieIndexPosterInfo(props: MovieIndexPosterInfoProps) {
     );
   }
 
-  if (!showTraktRating && sortKey === 'traktRating' && !!ratings.trakt) {
+  if (
+    showRatings &&
+    !showTraktRating &&
+    sortKey === 'traktRating' &&
+    !!ratings.trakt
+  ) {
     return (
       <div className={styles.info}>
         <TraktRating ratings={ratings} iconSize={12} />

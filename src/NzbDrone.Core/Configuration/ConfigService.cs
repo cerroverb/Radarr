@@ -379,6 +379,13 @@ namespace NzbDrone.Core.Configuration
             set { SetValue("ShowRelativeDates", value); }
         }
 
+        public bool ShowRatings
+        {
+            get { return GetValueBoolean("ShowRatings", true); }
+
+            set { SetValue("ShowRatings", value); }
+        }
+
         public bool EnableColorImpairedMode
         {
             get { return GetValueBoolean("EnableColorImpairedMode", false); }

@@ -15,6 +15,7 @@ function createMapStateToProps() {
         showRelativeDates: uiSettings.showRelativeDates,
         shortDateFormat: uiSettings.shortDateFormat,
         timeFormat: uiSettings.timeFormat,
+        showRatings: uiSettings.showRatings,
         isSmallScreen: dimensions.isSmallScreen
       };
     }

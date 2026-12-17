@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import React, { useCallback } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useSelect } from 'App/SelectContext';
 import IconButton from 'Components/Link/IconButton';
 import Column from 'Components/Table/Column';
@@ -14,7 +14,9 @@ import {
   setMovieSort,
   setMovieTableOption,
 } from 'Store/Actions/movieIndexActions';
+import createUISettingsSelector from 'Store/Selectors/createUISettingsSelector';
 import { CheckInputChanged } from 'typings/inputs';
+import isRatingKey from 'Utilities/Movie/isRatingKey';
 import MovieIndexTableOptions from './MovieIndexTableOptions';
 import styles from './MovieIndexTableHeader.css';
 
@@ -27,6 +29,7 @@ interface MovieIndexTableHeaderProps {
 
 function MovieIndexTableHeader(props: MovieIndexTableHeaderProps) {
   const { columns, sortKey, sortDirection, isSelectMode } = props;
+  const { showRatings } = useSelector(createUISettingsSelector());
   const dispatch = useDispatch();
   const [selectState, selectDispatch] = useSelect();
 
@@ -66,7 +69,7 @@ function MovieIndexTableHeader(props: MovieIndexTableHeaderProps) {
       {columns.map((column) => {
         const { name, label, isSortable, isVisible } = column;
 
-        if (!isVisible) {
+        if (!isVisible || (!showRatings && isRatingKey(name))) {
           return null;
         }
 

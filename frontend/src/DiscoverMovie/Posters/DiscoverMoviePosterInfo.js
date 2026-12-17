@@ -32,7 +32,8 @@ function DiscoverMoviePosterInfo(props) {
     showTmdbRating,
     showImdbRating,
     showRottenTomatoesRating,
-    showTraktRating
+    showTraktRating,
+    showRatings
   } = props;
 
   if (sortKey === 'status' && status) {
@@ -123,6 +124,10 @@ function DiscoverMoviePosterInfo(props) {
     );
   }
 
+  if (!showRatings) {
+    return null;
+  }
+
   if (!showTmdbRating && sortKey === 'tmdbRating' && !!ratings.tmdb) {
     return (
       <div className={styles.info}>
@@ -176,7 +181,8 @@ DiscoverMoviePosterInfo.propTypes = {
   showTmdbRating: PropTypes.bool.isRequired,
   showImdbRating: PropTypes.bool.isRequired,
   showRottenTomatoesRating: PropTypes.bool.isRequired,
-  showTraktRating: PropTypes.bool.isRequired
+  showTraktRating: PropTypes.bool.isRequired,
+  showRatings: PropTypes.bool.isRequired
 };
 
 export default DiscoverMoviePosterInfo;

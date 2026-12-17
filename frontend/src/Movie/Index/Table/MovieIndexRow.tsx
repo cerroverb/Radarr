@@ -27,6 +27,7 @@ import { executeCommand } from 'Store/Actions/commandActions';
 import createUISettingsSelector from 'Store/Selectors/createUISettingsSelector';
 import { SelectStateInputProps } from 'typings/props';
 import formatRuntime from 'Utilities/Date/formatRuntime';
+import isRatingKey from 'Utilities/Movie/isRatingKey';
 import formatBytes from 'Utilities/Number/formatBytes';
 import firstCharToUpper from 'Utilities/String/firstCharToUpper';
 import translate from 'Utilities/String/translate';
@@ -50,7 +51,9 @@ function MovieIndexRow(props: MovieIndexRowProps) {
 
   const { showSearchAction } = useSelector(selectTableOptions);
 
-  const { movieRuntimeFormat } = useSelector(createUISettingsSelector());
+  const { movieRuntimeFormat, showRatings } = useSelector(
+    createUISettingsSelector()
+  );
 
   const {
     monitored,
@@ -158,7 +161,7 @@ function MovieIndexRow(props: MovieIndexRowProps) {
       {columns.map((column) => {
         const { name, isVisible } = column;
 
-        if (!isVisible) {
+        if (!isVisible || (!showRatings && isRatingKey(name))) {
           return null;
         }
 

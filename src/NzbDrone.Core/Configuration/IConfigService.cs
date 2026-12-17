@@ -75,6 +75,7 @@ namespace NzbDrone.Core.Configuration
         string LongDateFormat { get; set; }
         string TimeFormat { get; set; }
         bool ShowRelativeDates { get; set; }
+        bool ShowRatings { get; set; }
         bool EnableColorImpairedMode { get; set; }
         int MovieInfoLanguage { get; set; }
         int UILanguage { get; set; }
